@@ -15,12 +15,13 @@ pub const CyclicIterator = struct {
 
 test "cyclic iterator" {
     const waypoints = [6]u8{ 'r', 'o', 'y', 'g', 'b', 'v' };
-    var rb = CyclicIterator{
+    var iter = CyclicIterator{
         .items = &waypoints,
     };
-    var point: u8 = rb.next();
+    var point: u8 = iter.next();
+    try std.testing.expectEqual('o', point);
     for (0..5) |_| {
-        point = rb.next();
+        point = iter.next();
     }
     try std.testing.expectEqual('r', point);
 }

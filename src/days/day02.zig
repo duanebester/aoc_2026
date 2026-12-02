@@ -21,12 +21,12 @@ pub fn solve(gpa: std.mem.Allocator) !void {
 
 fn find_distance_traveled(path: []const u8) usize {
     const waypoints = [6]u8{ 'r', 'o', 'y', 'g', 'b', 'v' };
-    var rb = CyclicIterator{
+    var iter = CyclicIterator{
         .items = &waypoints,
     };
     var count: usize = 0;
     for (path) |waypoint| {
-        while (rb.next() != waypoint) {
+        while (iter.next() != waypoint) {
             count += 1;
         }
         count += 1;
