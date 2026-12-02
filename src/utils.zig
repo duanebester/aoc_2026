@@ -1,10 +1,11 @@
 const std = @import("std");
 
-pub const RingBuffer = struct {
+pub const CyclicIterator = struct {
     items: []const u8,
     index: usize = 0,
 
-    pub fn next(self: *RingBuffer) u8 {
+    pub fn next(self: *CyclicIterator) u8 {
+        std.debug.assert(self.items.len > 0);
         self.index += 1;
         if (self.index == self.items.len) self.index = 0;
         const item: u8 = self.items[self.index];
@@ -12,9 +13,9 @@ pub const RingBuffer = struct {
     }
 };
 
-test "ring buffer" {
+test "cyclic iterator" {
     const waypoints = [6]u8{ 'r', 'o', 'y', 'g', 'b', 'v' };
-    var rb = RingBuffer{
+    var rb = CyclicIterator{
         .items = &waypoints,
     };
     var point: u8 = rb.next();

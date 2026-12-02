@@ -2,7 +2,7 @@ const std = @import("std");
 const Io = std.Io;
 
 const utils = @import("utils");
-const RingBuffer = utils.RingBuffer;
+const CyclicIterator = utils.CyclicIterator;
 
 pub fn solve(gpa: std.mem.Allocator) !void {
     const data = @embedFile("../inputs/day02.txt");
@@ -21,7 +21,7 @@ pub fn solve(gpa: std.mem.Allocator) !void {
 
 fn find_distance_traveled(path: []const u8) usize {
     const waypoints = [6]u8{ 'r', 'o', 'y', 'g', 'b', 'v' };
-    var rb = RingBuffer{
+    var rb = CyclicIterator{
         .items = &waypoints,
     };
     var count: usize = 0;
